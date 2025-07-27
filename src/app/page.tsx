@@ -1,8 +1,7 @@
 
 'use client';
 
-import { useFormState } from 'react-dom';
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { useActionState, useEffect, useRef, useState, useTransition } from 'react';
 import Image from 'next/image';
 import { PenTool, Sparkles } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -18,7 +17,7 @@ const initialState: {
 } = { data: null, error: null };
 
 export default function Home() {
-  const [state, formAction] = useFormState(generateBlogPostAction, initialState);
+  const [state, formAction] = useActionState(generateBlogPostAction, initialState);
   const [blogPost, setBlogPost] = useState<GenerateBlogPostOutput | null>(null);
   const [isPending, startTransition] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
