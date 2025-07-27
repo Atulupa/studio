@@ -121,6 +121,16 @@ export default function Home() {
                 className="prose dark:prose-invert max-w-none"
                 dangerouslySetInnerHTML={{ __html: blogPost.content }}
               ></div>
+               <div className="py-8">
+                <Card className="bg-muted border-accent">
+                  <CardHeader>
+                    <CardTitle className="font-headline text-lg">TL;DR</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">{blogPost.tldr}</p>
+                  </CardContent>
+                </Card>
+              </div>
                <div className="text-center pt-8 border-t">
                 <Button onClick={handleReset} variant="outline" size="lg">Create Another Post</Button>
               </div>

@@ -37,14 +37,6 @@ export async function generateBlogPostAction(
 
   try {
     const blogPost = await generateBlogPostFlow({ topic: validatedFields.data.topic });
-    // This is a temporary workaround for the image URL.
-    // The AI sometimes returns a placeholder without the protocol.
-    if (blogPost.imageUrl.startsWith('//')) {
-      blogPost.imageUrl = 'https:' + blogPost.imageUrl;
-    } else if (!blogPost.imageUrl.startsWith('http')) {
-      // Fallback for completely invalid URLs
-      blogPost.imageUrl = 'https://placehold.co/1280x720.png';
-    }
     
     return { data: blogPost, error: null };
   } catch (e) {

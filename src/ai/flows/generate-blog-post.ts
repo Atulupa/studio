@@ -21,6 +21,7 @@ const GenerateBlogPostOutputSchema = z.object({
   title: z.string().describe('The title of the blog post.'),
   content: z.string().describe('The full content of the blog post, including HTML formatting.'),
   imageUrl: z.string().describe('A URL to a relevant image for the blog post.'),
+  tldr: z.string().describe('A short, one-sentence summary of the blog post (Too Long; Didn\'t Read).'),
 });
 
 export type GenerateBlogPostOutput = z.infer<typeof GenerateBlogPostOutputSchema>;
@@ -38,8 +39,9 @@ const generateBlogPostPrompt = ai.definePrompt({
 Topic: {{{topic}}}
 
 Include a relevant image URL in the output. The content should be well-formatted with HTML.
+Also include a TLDR (Too Long; Didn't Read) which is a very short, one-sentence summary of the post.
 
-Output the title, content, and image URL in JSON format.`, 
+Output the title, content, image URL, and tldr in JSON format.`, 
 });
 
 const generateBlogPostFlow = ai.defineFlow(
