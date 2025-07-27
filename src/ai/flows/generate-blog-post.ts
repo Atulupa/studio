@@ -38,10 +38,10 @@ const generateBlogPostPrompt = ai.definePrompt({
 
 Topic: {{{topic}}}
 
-Include a relevant image URL in the output. The content should be well-formatted with HTML.
+Do not include an image URL in the output. The content should be well-formatted with HTML.
 Also include a TLDR (Too Long; Didn't Read) which is a very short, one-sentence summary of the post.
 
-Output the title, content, image URL, and tldr in JSON format.`, 
+Output the title, content, and tldr in JSON format. The imageUrl should be an empty string.`,
 });
 
 const generateBlogPostFlow = ai.defineFlow(
@@ -50,12 +50,23 @@ const generateBlogPostFlow = ai.defineFlow(
     inputSchema: GenerateBlogPostInputSchema,
     outputSchema: GenerateBlogPostOutputSchema,
   },
-  async input => {
-    const {output} = await generateBlogPostPrompt(input);
+  async (input) => {
+    const [imageGen, blogGen] = await Promise.all([
+      ai.generate({
+        model: 'googleai/gemini-2.0-flash-preview-image-generation',
+        prompt: `A blog post image for the topic: ${input.topic}`,
+        config: {
+          responseModalities: ['TEXT', 'IMAGE'],
+        },
+      }),
+      generateBlogPostPrompt(input),
+    ]);
+
+    const output = blogGen.output;
     if (!output) {
       throw new Error('No output from generateBlogPostPrompt');
     }
-    //Consider generating image in parallel to reduce overall latency.
+    output.imageUrl = imageGen.media.url;
     return output;
   }
 );
